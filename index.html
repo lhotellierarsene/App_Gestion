@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion </title>
+
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/"> 
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    
+    <style>
+        /* Styles de base */
+        body {
+    font-family: 'Dosis', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+        /* Barre de navigation */
+        .navbar {
+            background-color: #fff;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .navbar img {
+            max-width:  150px;
+        }
+
+        /* Conteneur du formulaire de connexion */
+        .container {
+            width: 400px;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8em;
+            color: #009c9a;
+            margin-bottom: 20px;
+        }
+
+        /* Style des champs de formulaire */
+        .form-group label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #009c9a;
+            outline: none;
+        }
+
+        /* Bouton de soumission */
+       .btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #0a1f44, #0d3b66); /* bleu luxe */
+    color: #FFD700; /* or */
+    border: 2px solid #FFD700;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Effet au survol */
+.btn-submit:hover {
+    background: linear-gradient(135deg, #0d3b66, #0a1f44);
+    color: #ffffff;
+    border: 2px solid #FFD700;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+}
+
+/* Effet au clic */
+.btn-submit:active {
+    transform: scale(0.97);
+}
+
+        /* Message d'alerte */
+.alert {
+    display: none;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Message de connexion réussie */
+.alert-success {
+    background-color: #0000; /* Vert clair */
+    color: #FFD700; /* Texte vert */
+    border: 1px solid #ffffff; /* Bordure verte */
+}
+
+/* Message d'erreur de connexion */
+.alert-error {
+    background-color: #f8d7da; /* Rouge clair */
+    color: #721c24; /* Texte rouge */
+    border: 1px solid #f5c6cb; /* Bordure rouge */
+}
+
+        /* Liens et conseils de sécurité */
+        .info {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #FFD700;
+        }
+
+        .info a {
+            color: #FFD700;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info a:hover {
+            color: #FFD700;
+        }
+
+        .suite {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .suite hr {
+            border: 1px solid #ccc;
+            width: 80%;
+            margin: 20px auto;
+        }
+    </style>
+
+<script>
+function valid() {
+    var clientNum = document.querySelector(".number").value;
+    var secretCode = document.querySelector(".pass").value;
+    var alertBox = document.querySelector(".alert");
+
+    // Liste des employés (tu peux modifier ici)
+    const employes = [
+        { id: "1111", code: "12345678", page: "employe1.html" },
+        { id: "2222", code: "87654321", page: "employe2.html" },
+        { id: "3333", code: "11223344", page: "employe3.html" },
+        { id: "4444", code: "55667788", page: "employe4.html" },
+        { id: "5555", code: "99998888", page: "employe5.html" }
+    ];
+
+    alertBox.style.display = "none";
+    alertBox.classList.remove("alert-success", "alert-error");
+
+    if (clientNum && secretCode) {
+
+        // Chercher l'employé correspondant
+        const employe = employes.find(emp => 
+            emp.id === clientNum && emp.code === secretCode
+        );
+
+        if (employe) {
+            alertBox.textContent = "Connexion réussie...";
+            alertBox.classList.add("alert-success");
+            alertBox.style.display = "block";
+
+            setTimeout(function() {
+                window.location.href = employe.page; // redirection dynamique
+            }, 2000);
+
+        } else {
+            alertBox.textContent = "Accès incorrect. Vérifie tes informations.";
+            alertBox.classList.add("alert-error");
+            alertBox.style.display = "block";
+        }
+
+    } else {
+        alertBox.textContent = "Veuillez remplir tous les champs.";
+        alertBox.classList.add("alert-error");
+        alertBox.style.display = "block";
+    }
+
+    setTimeout(function() {
+        alertBox.style.display = "none";
+    }, 4000);
+}
+</script>
+</head>
+<body>
+    <!-- Barre de navigation avec logo -->
+    <div class="navbar">
+        <img src="logo.jpeg" alt="Logo HB">
+    </div>
+
+    <!-- Formulaire de connexion -->
+    <div class="container">
+        <h1> </h1>
+        <form>
+            <div class="form-group">
+                <label for="number">1. ID employé</label>
+                <input type="tel" class="number" id="number" maxlength="10" required aria-label="Numéro client">
+            </div>
+            <div class="form-group">
+                <label for="pass">2. Mon code secret (8 chiffres)</label>
+                <input type="password" class="pass" id="pass" maxlength="8" pattern="[0-9]*" inputmode="numeric" required aria-label="Code secret">
+            </div>
+            <button type="button" onclick="valid()" class="btn-submit">Connexion</button>
+        </form>
+
+        <!-- Message d'alerte -->
+        <div class="alert"></div>
+
+        <div class="info">
+          
+            <a href="#">Obtenir ses codes d'accès</a><br/>
+            <a href="#">Code secret oublié</a>
+        </div>
+
+        <div class="suite">
+            <hr>
+            <p><strong> </strong></p>
+           
+    </div>
+</body>
+</html>
